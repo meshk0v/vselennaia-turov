@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Вселенная туров — авторские трипы Valerie Travel</title>
+  <meta name="description" content="Авторские групповые путешествия с Валерией: 185+ трипов, 40 стран, 1300+ путешественников. ИИ-ассистент подберёт направление за минуту.">
+  <meta name="theme-color" content="#16122b">
+  <meta property="og:title" content="Вселенная твоих путешествий — Valerie Travel">
+  <meta property="og:description" content="Авторские групповые трипы по России, Европе и экзотике. Подбор направления с ИИ-ассистентом.">
+  <meta property="og:image" content="assets/img/venice.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2316122b'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23c8a6ff' font-family='Arial' font-weight='700'%3EV%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="logo" href="#top" aria-label="Вселенная туров — на главную">
+      <span class="logo__mark">V</span>
+      <span class="logo__txt">Вселенная туров<small>Valerie Travel</small></span>
+    </a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#directions">Направления</a>
+      <a href="#about">Обо мне</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#team">Команда</a>
+      <a href="#makers">Трипмейкерам</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <button class="btn btn--glow nav__ai" data-open-ai>
+      <span class="spark">✦</span> ИИ-подбор
+    </button>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__bg"><img src="assets/img/venice.webp" alt="Каналы Венеции на закате" fetchpriority="high"></div>
+    <div class="hero__stars" aria-hidden="true"></div>
+    <div class="wrap hero__in">
+      <p class="eyebrow">Авторские групповые трипы · с 2019 года</p>
+      <h1>Вселенная <em>твоих</em> путешествий</h1>
+      <p class="hero__lead">Путешествуй с Валерией и компанией единомышленников: мы берём на себя маршрут, отели и всю организацию — тебе остаются впечатления и новые друзья.</p>
+      <div class="hero__cta">
+        <button class="btn btn--glow btn--lg" data-open-ai><span class="spark">✦</span> Подобрать трип с ИИ</button>
+        <a class="btn btn--ghost btn--lg" href="#directions">Смотреть направления</a>
+      </div>
+      <div class="hero__chips" id="heroChips">
+        <span>Куда хочется?</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="wrap stats__grid" id="stats"></div>
+  </section>
+
+  <!-- DIRECTIONS -->
+  <section class="section" id="directions">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="eyebrow eyebrow--dark">Направления</p>
+          <h2>Куда отправимся?</h2>
+        </div>
+        <div class="filters" id="filters" role="tablist">
+          <button class="is-on" data-f="all">Все</button>
+          <button data-f="catalog">Сейчас в каталоге</button>
+          <button data-f="russia">Россия</button>
+          <button data-f="europe">Европа</button>
+          <button data-f="exotic">Экзотика</button>
+          <button data-f="sea">Море</button>
+        </div>
+      </div>
+      <div class="dirs" id="dirs"></div>
+      <p class="note">Даты и стоимость ближайших трипов меняются от сезона к сезону — нажми «Узнать даты», и Валерия пришлёт актуальную программу.</p>
+    </div>
+  </section>
+
+  <!-- AI BLOCK -->
+  <section class="section ai-sec" id="ai">
+    <div class="wrap ai-sec__in">
+      <div class="ai-sec__text">
+        <p class="eyebrow">Новое · ИИ-ассистент</p>
+        <h2>Не знаешь, куда поехать?<br>Спроси ассистента</h2>
+        <p>Раньше был тест из четырёх вопросов. Теперь можно просто написать как есть: «хочу на море в сентябре, дней на пять, бюджет до 80 тысяч» — ассистент поймёт, подберёт направления и объяснит почему, а потом соберёт заявку для Валерии.</p>
+        <ul class="ticks">
+          <li>Понимает обычный текст и кнопки-подсказки</li>
+          <li>Отвечает на вопросы: язык, одиночные поездки, бюджет</li>
+          <li>Заявка уходит в Telegram или на почту в один клик</li>
+        </ul>
+      </div>
+      <div class="chat chat--inline" id="chatInline"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="wrap about">
+      <div class="about__photo">
+        <img src="assets/img/valeria-istanbul.webp" alt="Валерия в Стамбуле" loading="lazy">
+        <div class="about__badge"><b>185+</b> трипов<br>с августа 2019</div>
+      </div>
+      <div class="about__text">
+        <p class="eyebrow eyebrow--dark">Обо мне</p>
+        <h2>Меня зовут Валерия, и&nbsp;я люблю путешествовать!</h2>
+        <p class="big">Начиная с августа 2019 года я провела более 185 авторских трипов в 40 странах мира на 5 континентах и сделала счастливыми более 1300 путешественников.</p>
+        <p>Мы с моими путешественниками гуляли по Елисейским полям в Париже, купались в термальных источниках Будапешта и Атлантическом океане в Марокко и на Кубе, пили апероль на крышах Рима, любовались невероятными красотами Черногории и замками Ирландии и перепробовали все изыски вкуснейшей турецкой кухни.</p>
+        <div class="socials">
+          <a href="https://t.me/valerie_travel_tours" target="_blank" rel="noopener">Telegram</a>
+          <a href="https://www.instagram.com/valerietravel_" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://vk.com/valerie_travel_official" target="_blank" rel="noopener">ВКонтакте</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAINS -->
+  <section class="section section--ink">
+    <div class="wrap">
+      <p class="eyebrow">Знакомо?</p>
+      <h2>Мечтаешь путешествовать, но…</h2>
+      <div class="pains" id="pains"></div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section" id="gallery">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="eyebrow eyebrow--dark">Впечатления</p>
+          <h2>Моих путешественников</h2>
+        </div>
+      </div>
+      <div class="gallery" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section section--soft" id="reviews">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="eyebrow eyebrow--dark">Отзывы</p>
+          <h2>Что пишут после поездок</h2>
+        </div>
+        <div class="arrows">
+          <button aria-label="Назад" data-scroll="-1">←</button>
+          <button aria-label="Вперёд" data-scroll="1">→</button>
+        </div>
+      </div>
+    </div>
+    <div class="reviews" id="reviewsRow"></div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="section" id="team">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--dark">Команда</p>
+      <h2>Трипмейкеры Valerie Travel</h2>
+      <div class="team" id="teamGrid"></div>
+    </div>
+  </section>
+
+  <!-- MAKERS -->
+  <section class="section section--ink" id="makers">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="eyebrow">Для трипмейкеров</p>
+          <h2>Разместите свой тур<br>во «Вселенной туров»</h2>
+        </div>
+        <p class="head__side">Покажем ваш тур нашей аудитории путешественников. Заявки клиентов — в Telegram или на почту, как вам удобнее. Поможем подключиться.</p>
+      </div>
+      <div class="plans" id="plans"></div>
+      <div class="extra">
+        <a href="https://vselennaiaturov.ru/tourmaker" target="_blank" rel="noopener" class="extra__card">
+          <b>Обучение</b><span>Как начать организовывать свои авторские туры</span><i>→</i>
+        </a>
+        <a href="https://vselennaiaturov.ru/club" target="_blank" rel="noopener" class="extra__card">
+          <b>Закрытый клуб</b><span>Сообщество трипмейкеров и путешественников</span><i>→</i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contacts">
+    <div class="wrap contact">
+      <div>
+        <p class="eyebrow eyebrow--dark">Контакты</p>
+        <h2>Возник вопрос?</h2>
+        <p class="big">Задай его здесь — и я свяжусь с тобой в ближайшее время. Или спроси ИИ-ассистента: он отвечает сразу.</p>
+        <div class="contact__links">
+          <a href="https://t.me/valerie_travel_tours" target="_blank" rel="noopener"><span>Telegram</span>@valerie_travel_tours</a>
+          <a href="mailto:vselennaia.turov@mail.ru"><span>Почта</span>vselennaia.turov@mail.ru</a>
+          <a href="https://www.instagram.com/valerietravel_" target="_blank" rel="noopener"><span>Instagram</span>@valerietravel_</a>
+        </div>
+      </div>
+      <form class="form" id="askForm">
+        <label>Имя<input name="name" required autocomplete="name" placeholder="Как к тебе обращаться"></label>
+        <label>Telegram или e-mail<input name="contact" required placeholder="@username или почта"></label>
+        <label>Вопрос<textarea name="q" rows="4" required placeholder="Например: есть ли места на трип в Грузию в мае?"></textarea></label>
+        <div class="form__send">
+          <button class="btn btn--dark" type="submit" data-via="tg">Отправить в Telegram</button>
+          <button class="btn btn--line" type="submit" data-via="mail">На почту</button>
+        </div>
+        <p class="form__hint">Нажимая на кнопку, ты соглашаешься с <a href="https://vselennaiaturov.ru/privacypolicy" target="_blank" rel="noopener">политикой конфиденциальности</a>.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div>
+      <a class="logo logo--light" href="#top"><span class="logo__mark">V</span><span class="logo__txt">Вселенная туров<small>Valerie Travel</small></span></a>
+      <p class="foot__req">ИП Сизоненко В.Ю. · ОГРНИП 319237500415351</p>
+    </div>
+    <div class="foot__cols">
+      <a href="https://vselennaiaturov.ru/offeragreement" target="_blank" rel="noopener">Договор оферты</a>
+      <a href="https://vselennaiaturov.ru/contractoffer" target="_blank" rel="noopener">Договор оферты (посреднические услуги)</a>
+      <a href="https://vselennaiaturov.ru/offer/tutoring" target="_blank" rel="noopener">Договор оферты (обучение)</a>
+      <a href="https://vselennaiaturov.ru/offer/club" target="_blank" rel="noopener">Договор оферты (закрытый клуб)</a>
+      <a href="https://vselennaiaturov.ru/privacypolicy" target="_blank" rel="noopener">Политика конфиденциальности</a>
+    </div>
+  </div>
+  <div class="wrap foot__bottom">© 2022–<span id="year"></span> Вселенная туров</div>
+</footer>
+
+<!-- Floating assistant -->
+<button class="fab" data-open-ai aria-label="Открыть ИИ-ассистента">
+  <span class="fab__pulse"></span><span class="spark">✦</span><span class="fab__txt">Подобрать трип</span>
+</button>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__back" data-close-ai></div>
+  <div class="drawer__panel">
+    <div class="chat chat--drawer" id="chatDrawer"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lb" id="lb" aria-hidden="true">
+  <button class="lb__x" aria-label="Закрыть">×</button>
+  <button class="lb__nav lb__prev" aria-label="Назад">‹</button>
+  <img alt="">
+  <button class="lb__nav lb__next" aria-label="Вперёд">›</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/assistant.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
