@@ -149,4 +149,91 @@
     if (via === 'mail') location.href = `mailto:${CONTACTS.email}?subject=${encodeURIComponent('Вопрос с сайта')}&body=${encodeURIComponent(text)}`;
     else sendTelegram(text);
   });
+
+  /* ================= motion ================= */
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // title: words rise one by one
+  const h1 = $('#heroTitle');
+  h1.innerHTML = h1.textContent.split(' ').map((w, i) => `<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(' ');
+
+  // counters
+  $$('#facts dt').forEach((dt) => {
+    const m = dt.textContent.match(/^([\d\s ]+)(\+?)$/); if (!m || still) return;
+    const n = +m[1].replace(/\D/g, ''), plus = m[2];
+    dt.textContent = '0';
+    setTimeout(() => {
+      const t0 = performance.now();
+      const step = (t) => {
+        const k = Math.min(1, (t - t0) / 1600), v = Math.round(n * (1 - (1 - k) ** 3));
+        dt.textContent = fmt(v) + (k === 1 ? plus : '');
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }, 900);
+  });
+
+  // ticker of places
+  const places = ['Стамбул', 'Рим', 'Котор', 'Карелия', 'Париж', 'Будапешт', 'Марокко', 'Мурманск', 'Венеция', 'Мостар', 'Калининград', 'Гавана', 'Тбилиси', 'Ирландия'];
+  const line = places.map((p) => `<span>${p}</span>`).join('');
+  $('#ticker').innerHTML = line + line;
+
+  // hand-drawn underline under the last word of each section title
+  $$('main h2').forEach((h) => {
+    const words = h.textContent.trim().split(' ');
+    const last = words.pop();
+    h.innerHTML = `${esc(words.join(' '))} <span class="ul">${esc(last)}<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M3 14 C 40 4, 70 18, 100 10 S 160 4, 197 12"/></svg></span>`;
+  });
+
+  // scroll reveal
+  const mark = (sel, cls = 'rv', stagger = 0) => $$(sel).forEach((el, i) => { el.classList.add(...cls.split(' ')); if (stagger) el.style.setProperty('--d', i % stagger); });
+  mark('.band .head, .ai__text, .about__text, .contact > div, .form');
+  mark('.ai .chat');
+  mark('.about__pic', 'rv rv-l');
+  mark('.dir', 'rv', 3);
+  mark('.doubt', 'rv', 2);
+  mark('.gallery figure', 'rv', 3);
+  mark('.member', 'rv', 3);
+  mark('.plan', 'rv', 3);
+  mark('.more a', 'rv', 2);
+  $$('main h2').forEach((h) => { if (!h.closest('.rv')) h.classList.add('rv'); });
+  const seen = new IntersectionObserver((ents) => ents.forEach((en) => {
+    if (en.isIntersecting) { en.target.classList.add('in'); seen.unobserve(en.target); }
+  }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  $$('.rv').forEach((el) => seen.observe(el));
+  // re-show cards when a filter reveals hidden ones
+  $('#tabs').addEventListener('click', () => $$('.dir').forEach((d) => d.classList.add('in')));
+
+  // postcards follow the mouse (parallax)
+  const hero = $('.hero');
+  const cards = $$('.pc');
+  if (!still && matchMedia('(pointer:fine)').matches) {
+    hero.addEventListener('mousemove', (e) => {
+      const r = hero.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      cards.forEach((c, i) => {
+        const k = [18, 28, 12][i] || 15;
+        c.style.setProperty('--mx', `${(-x * k).toFixed(1)}px`);
+        c.style.setProperty('--my', `${(-y * k).toFixed(1)}px`);
+      });
+    });
+    hero.addEventListener('mouseleave', () => cards.forEach((c) => { c.style.setProperty('--mx', '0px'); c.style.setProperty('--my', '0px'); }));
+  }
+
+  // reviews drift slowly by themselves, pause on hover / touch
+  const row = $('#reviewsRow');
+  let hold = false, pos = 0;
+  ['mouseenter', 'touchstart', 'focusin'].forEach((ev) => row.addEventListener(ev, () => { hold = true; }, { passive: true }));
+  ['mouseleave', 'touchend'].forEach((ev) => row.addEventListener(ev, () => { hold = false; pos = row.scrollLeft; }, { passive: true }));
+  row.style.scrollSnapType = 'none';
+  const drift = () => {
+    if (!hold && !still && !lb.classList.contains('open')) {
+      pos += 0.45;
+      if (pos >= row.scrollWidth - row.clientWidth - 1) pos = 0;
+      row.scrollLeft = pos;
+    }
+    requestAnimationFrame(drift);
+  };
+  $$('[data-scroll]').forEach((b) => b.addEventListener('click', () => { hold = true; setTimeout(() => { pos = row.scrollLeft; hold = false; }, 700); }));
+  requestAnimationFrame(drift);
 }

@@ -13,7 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Prata&family=Golos+Text:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=3">
+  <link rel="stylesheet" href="assets/styles.css?v=4">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
@@ -35,9 +36,16 @@
 
 <main>
   <section class="hero">
+    <svg class="route" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path id="routePath" class="route__line" d="M-40 830 C 300 880, 560 840, 760 720 S 1040 430, 1190 480 S 1350 200, 1500 60" fill="none"/>
+      <g class="route__plane">
+        <path d="M14 0 L-8 -9 L-4 0 L-8 9 Z"/>
+        <animateMotion dur="16s" repeatCount="indefinite" rotate="auto"><mpath href="#routePath"/></animateMotion>
+      </g>
+    </svg>
     <div class="wrap hero__in">
       <div class="hero__text">
-        <h1>Вселенная твоих путешествий</h1>
+        <h1 id="heroTitle">Вселенная твоих путешествий</h1>
         <p class="hero__lead">Авторские групповые поездки с Валерией. Маршрут, отели и вся организация — на нас. Тебе остаются впечатления и новые друзья.</p>
         <div class="hero__btns">
           <button class="btn btn--coral" data-open-ai>Подобрать поездку</button>
@@ -49,9 +57,22 @@
         <figure class="pc pc--1"><img src="assets/img/trip-kotor.webp" alt=""><figcaption>Котор, Черногория</figcaption></figure>
         <figure class="pc pc--2"><img src="assets/img/trip-karelia.webp" alt=""><figcaption>Рускеала, Карелия</figcaption></figure>
         <figure class="pc pc--3"><img src="assets/img/trip-rome.webp" alt=""><figcaption>Рим</figcaption></figure>
+        <svg class="stamp" viewBox="0 0 200 200">
+          <defs><path id="ring" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs>
+          <circle cx="100" cy="100" r="96" class="stamp__o"/>
+          <circle cx="100" cy="100" r="52" class="stamp__i"/>
+          <g class="stamp__spin"><text><textPath href="#ring">Valerie Travel · авторские трипы · с 2019 года ·</textPath></text></g>
+          <text x="100" y="116" text-anchor="middle" class="stamp__v">V</text>
+        </svg>
       </div>
     </div>
+    <svg class="waves" viewBox="0 0 2880 120" preserveAspectRatio="none" aria-hidden="true">
+      <path class="w1" d="M0 60 Q 180 10 360 60 T 720 60 T 1080 60 T 1440 60 T 1800 60 T 2160 60 T 2520 60 T 2880 60 V120 H0Z"/>
+      <path class="w2" d="M0 80 Q 180 40 360 80 T 720 80 T 1080 80 T 1440 80 T 1800 80 T 2160 80 T 2520 80 T 2880 80 V120 H0Z"/>
+    </svg>
   </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker__in" id="ticker"></div></div>
 
   <section class="band" id="directions">
     <div class="wrap">
@@ -207,8 +228,8 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="assets/data.js?v=3"></script>
-<script src="assets/assistant.js?v=3"></script>
-<script src="assets/app.js?v=3"></script>
+<script src="assets/data.js?v=4"></script>
+<script src="assets/assistant.js?v=4"></script>
+<script src="assets/app.js?v=4"></script>
 </body>
 </html>
