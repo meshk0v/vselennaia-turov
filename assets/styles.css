@@ -4,7 +4,7 @@
   --text:#1d1934; --muted:#6c6784; --line:#e7e1f1;
   --r:22px; --r-sm:14px;
   --sh:0 20px 50px -24px rgba(35,20,90,.35);
-  --head:'Unbounded',system-ui,sans-serif; --body:'Manrope',system-ui,sans-serif;
+  --head:'Manrope',system-ui,sans-serif; --serif:'Playfair Display',Georgia,serif; --body:'Manrope',system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -14,7 +14,8 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 input,textarea{font:inherit;color:inherit}
 .wrap{width:min(1200px,100% - 40px);margin-inline:auto}
-h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.08;letter-spacing:-.02em}
+h1,h2,h3{font-family:var(--head);font-weight:800;line-height:1.08;letter-spacing:-.035em}
+h2 em,h1 em{font-family:var(--serif);font-style:italic;font-weight:700;letter-spacing:-.01em}
 h2{font-size:clamp(28px,4vw,46px);margin-bottom:28px}
 h3{font-size:20px}
 .eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lilac);margin-bottom:14px}
@@ -57,12 +58,13 @@ h3{font-size:20px}
 .hero__bg{position:absolute;inset:0}
 .hero__bg img{width:100%;height:100%;object-fit:cover;animation:zoom 22s ease-out both}
 @keyframes zoom{from{transform:scale(1.12)}}
-.hero__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,18,43,.55) 0%,rgba(22,18,43,.1) 35%,rgba(22,18,43,.85) 85%,var(--ink) 100%)}
+.hero__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,12,35,.82) 0%,rgba(16,12,35,.55) 45%,rgba(16,12,35,.1) 75%),linear-gradient(180deg,rgba(22,18,43,.5) 0%,rgba(22,18,43,.05) 35%,rgba(22,18,43,.8) 85%,var(--ink) 100%)}
+.hero .eyebrow{display:inline-block;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px);padding:7px 14px;border-radius:999px;letter-spacing:.12em}
 .hero__stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 70% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 85% 30%,#fff,transparent),radial-gradient(1px 1px at 35% 8%,#fff,transparent),radial-gradient(1px 1px at 55% 25%,#fff,transparent);opacity:.7;animation:tw 5s ease-in-out infinite}
 .hero__in{position:relative;padding:140px 0 80px}
-.hero h1{font-size:clamp(42px,8vw,104px);font-weight:800;max-width:11ch;margin-bottom:24px}
-.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--lilac),var(--sun) 60%,var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero__lead{max-width:600px;font-size:clamp(17px,1.6vw,20px);opacity:.9;margin-bottom:34px}
+.hero h1{font-size:clamp(44px,7.4vw,96px);font-weight:800;max-width:12ch;margin-bottom:26px;line-height:1.02;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.hero h1 em{font-size:1.08em;padding-right:.08em;text-shadow:none;background:linear-gradient(100deg,var(--sun),#ff9a6b 55%,var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero__lead{max-width:600px;font-size:clamp(17px,1.6vw,20px);opacity:.95;text-shadow:0 2px 14px rgba(0,0,0,.4);margin-bottom:34px}
 .hero__cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:34px}
 .hero__chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px}
 .hero__chips span{opacity:.7;margin-right:4px}
@@ -98,7 +100,7 @@ h3{font-size:20px}
 .dir:hover .dir__img img{transform:scale(1.06)}
 .dir::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,rgba(16,12,35,.88))}
 .dir__art{position:absolute;inset:0;z-index:-2;display:grid;place-items:start center;padding-top:96px;overflow:hidden}
-.dir__art span{font:800 clamp(70px,9vw,120px)/.9 var(--head);color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.35);transform:rotate(-8deg);white-space:nowrap}
+.dir__art span{font:800 clamp(70px,9vw,120px)/.9 var(--head);color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.22);transform:rotate(-8deg);font-family:var(--serif);font-style:italic;white-space:nowrap}
 .art-georgia{background:radial-gradient(circle at 80% 15%,#ffb46a 0 12%,transparent 13%),linear-gradient(160deg,#7a2d4a,#3a1a4f 55%,#1b1236)}
 .art-france{background:radial-gradient(circle at 20% 20%,#ffd9e6 0 10%,transparent 11%),linear-gradient(160deg,#4d6bff,#6d3fd6 50%,#22184a)}
 .art-morocco{background:radial-gradient(circle at 75% 20%,#ffe08a 0 13%,transparent 14%),linear-gradient(160deg,#ff8a4d,#c8413d 50%,#3d1638)}
