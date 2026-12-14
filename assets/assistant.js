@@ -163,6 +163,7 @@ window.Assistant = (() => {
     [/(безопасн|страшно|боюсь)/, 'Понимаю! Именно поэтому люди и едут с организатором: маршрут продуман, жильё и трансферы проверены, а рядом всегда человек, который знает, что делать.'],
   ];
 
+  const COMPASS = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 8.5 13.2 13.2 8.5 15.5 10.8 10.8Z" fill="currentColor"/></svg>';
   /* ---------------- UI ---------------- */
   function mount(root) {
     const E = createEngine();
@@ -172,27 +173,54 @@ window.Assistant = (() => {
 
     root.innerHTML = `
       <div class="chat__top">
-        <div class="chat__ava">V</div>
-        <div class="chat__who"><b>Помощник по подбору</b><small>ИИ · отвечает сразу</small></div>
+        <div class="chat__ava">${COMPASS}<i></i></div>
+        <div class="chat__who"><b>Помощник Valerie Travel</b><small>онлайн · подберёт поездку за минуту</small></div>
         <div class="chat__tools">
-          <button data-act="restart" title="Начать заново" aria-label="Начать заново">↺</button>
-          ${root.classList.contains('chat--drawer') ? '<button data-close-ai title="Закрыть" aria-label="Закрыть">✕</button>' : ''}
+          <button type="button" data-act="restart" title="Начать заново" aria-label="Начать заново"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          ${root.classList.contains('chat--full') ? '<button type="button" data-close-ai title="Закрыть" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>' : ''}
         </div>
       </div>
+      <div class="chat__meta">
+        <div class="chat__steps" title="Насколько помощник уже понял пожелания"><span></span><span></span><span></span><span></span></div>
+        <div class="chat__tags"></div>
+      </div>
       <div class="chat__log" aria-live="polite"></div>
-      <form class="chat__in"><input placeholder="Напиши, какой отдых хочется…" aria-label="Сообщение"><button aria-label="Отправить">↑</button></form>`;
+      <form class="chat__in">
+        <input placeholder="Напиши, какой отдых хочется…" aria-label="Сообщение" autocomplete="off">
+        <button aria-label="Отправить" disabled><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </form>
+      <p class="chat__note">Отвечает ИИ-помощник. Заявку читает и отвечает на неё Валерия.</p>`;
     const log = root.querySelector('.chat__log');
     const form = root.querySelector('.chat__in');
     const input = form.querySelector('input');
 
     const scroll = () => requestAnimationFrame(() => { log.scrollTop = log.scrollHeight; });
-    const clearChips = () => log.querySelectorAll('.chips').forEach((c) => c.remove());
+    const clearChips = () => log.querySelectorAll('.chips, .tiles').forEach((c) => c.remove());
 
+    const sendBtn = form.querySelector('button');
+    const steps = root.querySelectorAll('.chat__steps span');
+    const tags = root.querySelector('.chat__tags');
+    input.addEventListener('input', () => { sendBtn.disabled = !input.value.trim(); });
+    function meta() {
+      const P = E.P;
+      const done = [P.type.size || P.any.has('type'), P.region.size || P.places.size || P.any.has('region'), P.days || P.any.has('days'), P.budget || P.any.has('budget')].filter(Boolean).length;
+      steps.forEach((sp, i) => sp.classList.toggle('on', i < done));
+      const sum = E.summary();
+      tags.innerHTML = sum.length ? sum.map((t) => `<span>${esc(t)}</span>`).join('') : '<em>Расскажи о поездке мечты — я запомню пожелания</em>';
+    }
+    function row(el, who) {
+      const r = document.createElement('div');
+      r.className = `row row--${who}`;
+      if (who === 'bot') r.innerHTML = `<span class="mini">${COMPASS}</span>`;
+      r.appendChild(el);
+      log.appendChild(r);
+      return r;
+    }
     function add(html, who = 'bot') {
       const el = document.createElement('div');
       el.className = `msg msg--${who}`;
       el.innerHTML = html;
-      log.appendChild(el); scroll();
+      row(el, who); scroll(); meta();
       history.push({ role: who === 'me' ? 'user' : 'assistant', content: el.textContent });
       return el;
     }
@@ -210,9 +238,9 @@ window.Assistant = (() => {
     function bot(html, after) {
       const t = document.createElement('div');
       t.className = 'msg msg--bot typing'; t.innerHTML = '<i></i><i></i><i></i>';
-      log.appendChild(t); scroll();
+      const tr = row(t, 'bot'); scroll();
       const delay = Math.min(1100, 350 + html.length * 4);
-      return new Promise((res) => setTimeout(() => { t.remove(); add(html); after && after(); res(); }, delay));
+      return new Promise((res) => setTimeout(() => { tr.remove(); add(html); after && after(); res(); }, delay));
     }
 
     function art(d) {
@@ -229,10 +257,11 @@ window.Assistant = (() => {
         list.forEach(({ d, why }, i) => {
           const el = document.createElement('div');
           el.className = 'rec';
-          el.innerHTML = `<div class="rec__pic">${art(d)}</div><div>
-            <b>${esc(d.name)} <em>${i === 0 ? '★ лучшее совпадение' : d.catalog ? 'в каталоге' : ''}</em></b>
-            <p>${esc(d.lead)}${why.length ? `<br><span>Почему: ${esc([...new Set(why)].slice(0, 3).join(', '))}</span>` : ''}</p>
-            <button type="button">Узнать даты и цену →</button></div>`;
+          el.style.setProperty('--d', i);
+          el.innerHTML = `<div class="rec__pic">${art(d)}${i === 0 ? '<span class="rec__best">Лучшее совпадение</span>' : d.catalog ? '<span class="rec__best rec__best--alt">В каталоге</span>' : ''}</div>
+            <div class="rec__body"><b>${esc(d.name)}</b>
+            <p>${why.length ? esc([...new Set(why)].slice(0, 3).join(' · ')) : esc(d.lead)}</p>
+            <button type="button">Узнать даты</button></div>`;
           el.querySelector('button').onclick = () => startLead(d.id);
           box.appendChild(el);
         });
@@ -277,7 +306,7 @@ window.Assistant = (() => {
       mode = 'chat';
       input.placeholder = 'Напиши, какой отдых хочется…';
       const text = requestText();
-      bot(`Готово, ${esc(lead.name)}! Вот заявка:\n\n<i>${esc(text)}</i>\n\nОтправь её удобным способом — Валерия ответит в ближайшее время.`, () => {
+      bot(`Готово, ${esc(lead.name)}! Вот заявка:<i>${esc(text)}</i>Отправь её удобным способом — Валерия ответит в ближайшее время.`, () => {
         const box = document.createElement('div');
         box.className = 'send';
         box.innerHTML = `<button class="btn btn--sea" data-s="tg">Отправить в Telegram</button>
@@ -376,15 +405,26 @@ window.Assistant = (() => {
       log.innerHTML = ''; history.length = 0;
       E.reset(); mode = 'chat'; lead = { dir: null, name: '', contact: '' };
       input.placeholder = 'Напиши, какой отдых хочется…';
-      add('Привет! Я помощник «Вселенной туров» на базе ИИ.\nПомогу выбрать авторский трип с Валерией. Напиши своими словами, чего хочется, — или начнём с пары вопросов.');
-      chips(Q.type.chips.slice(0, 3).concat([['Задать вопрос', '__faq']]));
+      add('Привет! Я помощник «Вселенной туров» на базе ИИ.\nПомогу выбрать авторский трип с Валерией. Напиши своими словами, чего хочется, — или выбери, с чего начать:');
+      const tiles = document.createElement('div');
+      tiles.className = 'tiles';
+      [['Море и солнце', 'море и солнце', 'trip-kotor'], ['Города и экскурсии', 'экскурсии и города', 'trip-rome'], ['Горы и природа', 'горы и природа', 'trip-karelia'], ['Недорого, на выходные', 'недорого, на выходные', 'trip-yoshkar-ola']]
+        .forEach(([label, value, img], i) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.style.setProperty('--d', i);
+          b.innerHTML = `<img src="assets/img/${img}.webp" alt="" loading="lazy"><span>${label}</span>`;
+          b.onclick = () => { tiles.remove(); clearChips(); handle(value, label); };
+          tiles.appendChild(b);
+        });
+      log.appendChild(tiles);
+      chips([['Задать вопрос', '__faq'], ['Сразу оставить заявку', '__lead']]);
     }
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const v = input.value.trim();
       if (!v) return;
-      input.value = '';
+      input.value = ''; sendBtn.disabled = true;
       clearChips();
       handle(v);
     });
